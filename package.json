@@ -1,22 +1,40 @@
 {
   "name": "expense-tracker-mongodb",
   "version": "1.0.0",
-  "description": "Expense Tracker with an HTML/Bootstrap frontend and a Node.js + Express + MongoDB (Mongoose) backend.",
-  "main": "app.js",
+  "main": "index.js",
   "scripts": {
-    "start": "node app.js",
-    "dev": "nodemon app.js"
+    "build": "vite build --config client/vite.config.js",
+    "build:watch": "vite build --watch --config client/vite.config.js",
+    "prestart": "npm run build",
+    "start": "node index.js",
+    "predev": "npm run build",
+    "dev": "nodemon index.js --ignore client/ --ignore frontend/ --ignore logs/",
+    "check": "node scripts/check-syntax.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
+  "description": "Expense Tracker (MongoDB version): auth, premium via Cashfree, leaderboard, Gemini category suggestions, password reset via Brevo, S3 CSV export, reports and notes. Express 5 + Mongoose + React.",
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1175.0",
+    "@aws-sdk/s3-request-presigner": "^3.1175.0",
+    "@google/genai": "^3.6.1",
+    "bcrypt": "^6.0.0",
+    "cashfree-pg": "^6.0.6",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "mongoose": "^9.13.2"
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.4",
+    "morgan": "^1.12.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "uuid": "^11.1.1",
+    "winston": "^3.19.0"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "@vitejs/plugin-react": "^4.7.0",
+    "nodemon": "^3.1.14",
+    "vite": "^6.4.6"
   }
 }
